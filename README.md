@@ -6,48 +6,49 @@ Choco Bits は、自分のWebサイトで運用できるマイクロブログア
 
 ## ダウンロード
 
-配布ファイルは [Releases（リリース一覧）](https://github.com/chocolabo/choco-bits-releases/releases) からダウンロードしてください。
+Choco Bits の配布ファイルは [最新リリース](https://github.com/chocolabo/choco-bits-releases/releases/latest) からダウンロードしてください。
+
+### v1.0.0 の配布ファイル
+
+初回正式リリースでは、新規インストール用と緊急復旧用のパッケージを提供しています。アップデート用パッケージは含まれていません。
 
 | ファイル | 用途 |
 | --- | --- |
-| `choco-bits-v<バージョン>.zip` | 新規インストール用パッケージ |
-| `choco-bits-update-v<バージョン>.zip` | 既存サイトのアップデート用パッケージ |
-| `emergency-recovery-v<バージョン>.zip` | 緊急時のアクセス復旧用パッケージ |
+| `choco-bits-v1.0.0.zip` | 新規インストール用パッケージ |
+| `choco-bits-v1.0.0.zip.sha256` | 新規インストール用パッケージのSHA-256チェックサム |
+| `emergency-recovery-v1.0.0.zip` | 緊急時のアクセス復旧用パッケージ |
+| `emergency-recovery-v1.0.0.zip.sha256` | 緊急復旧用パッケージのSHA-256チェックサム |
 
-各ZIPファイルには、対応するSHA-256チェックサムファイル（ファイル名の末尾が `.zip.sha256`）を添付します。ダウンロード後、使用する前にチェックサムを検証してください。
+ダウンロード後、使用する前に必ずSHA-256チェックサムを検証してください。インストール手順と注意事項は、新規インストール用ZIPに同梱されている `README.txt` を確認してください。緊急復旧用ZIPは、管理者パスワードと復旧キーの両方を失った場合など、必要なときだけ使用してください。
 
-## 配布ファイルの構成と命名規則
+今後のリリースで提供するパッケージの種類は、各リリースの添付ファイルとリリースノートを確認してください。
 
-配布ファイルは、バージョンごとのGitHub Releaseにまとめて掲載します。ZIPファイルをこのGitリポジトリへ直接コミットすることはありません。
+## 関連アプリ・連携ツール
 
-1つのリリースには、次の6ファイルを掲載します。
+Choco Bits のNow Playing機能や外部アプリ連携には、次のアプリを利用できます。
 
-- `choco-bits-v<バージョン>.zip`
-- `choco-bits-v<バージョン>.zip.sha256`
-- `choco-bits-update-v<バージョン>.zip`
-- `choco-bits-update-v<バージョン>.zip.sha256`
-- `emergency-recovery-v<バージョン>.zip`
-- `emergency-recovery-v<バージョン>.zip.sha256`
+### ChocoTune
 
-バージョン番号は3種類のパッケージで統一します。GitHub Releaseのタグにも同じバージョンを使用し、先頭に `v` を付けます。
+Windows向けのデスクトップアプリです。再生中の曲名・アーティスト名・アルバム名・ジャケット画像を表示し、Choco BitsへのNow Playing投稿にも対応しています。
 
-例：バージョン `0.1.0` の場合、タグは `v0.1.0`、ZIPファイル名は次のとおりです。
+- [ChocoTune 最新版をダウンロード](https://github.com/chocolabo/chocotune-releases/releases/latest)
+- [ChocoTune 配布リポジトリ](https://github.com/chocolabo/chocotune-releases)
 
-- `choco-bits-v0.1.0.zip`
-- `choco-bits-update-v0.1.0.zip`
-- `emergency-recovery-v0.1.0.zip`
+### Choco Bits Companion
 
-正式リリースでは `-dev` などの開発用識別子を付けません。公開テスト版を配布する場合は、リリース候補などのバージョンを使用し、GitHub Releaseをプレリリースとして登録します。
+Windows・macOS・Linux向けの連携プログラムです。PCで再生中のSpotifyの情報を取得し、Choco Bitsへ送信します。
 
-## インストールとアップデート
+- [Choco Bits Companion 最新版をダウンロード](https://github.com/chocolabo/choco-bits-companion-releases/releases/latest)
+- [Choco Bits Companion 配布リポジトリ](https://github.com/chocolabo/choco-bits-companion-releases)
 
-各パッケージに同梱されている `README.txt` を読み、記載された手順に従ってください。
+各アプリのインストール方法と利用条件は、それぞれの配布ページおよび同梱ドキュメントを確認してください。
 
-アップデートを行う前に、必ずサイト全体をバックアップしてください。既存サイトの `.env`、`storage/`、`uploads/` は保持する必要があります。
+## インストールと運用
 
-アップデート用ZIPに含まれる `README.txt` は、手元のPCで手順を確認するための案内です。Webサーバーにはアップロードしないでください。
+Choco Bits は、利用者本人が管理するWebサイトに設置して使用します。動作要件、インストール手順、初期設定、バックアップ、復旧方法は、配布パッケージに同梱されている `README.txt` を参照してください。
+
+アップデート用パッケージが提供される場合は、アップデート前に必ずサイト全体をバックアップしてください。既存サイトの `.env`、`storage/`、`uploads/` は、手順に従って保持する必要があります。
 
 ## ライセンス
 
-Choco Bitsの利用・再配布条件は、各配布パッケージに同梱されている `LICENSE.txt` を確認してください。
-
+Choco Bitsの利用条件は、各配布パッケージに同梱されている `LICENSE.txt` を確認してください。個人・商用サイトでの利用および自分用の改変は許可されていますが、ソフトウェア本体や改変版の再配布・販売・第三者への提供は禁止されています。
