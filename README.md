@@ -51,10 +51,3 @@ Choco Bits は、自分のWebサイトで運用できるマイクロブログア
 
 Choco Bitsの利用・再配布条件は、各配布パッケージに同梱されている `LICENSE.txt` を確認してください。
 
-## 開発
-
-アプリケーションの開発は、次の別リポジトリで行っています。
-
-- [Choco Bits PHP（開発用リポジトリ）](https://github.com/chocolabo/choco-bits-php)
-
-このリポジトリは、配布パッケージ、チェックサム、リリース情報の公開専用です。
