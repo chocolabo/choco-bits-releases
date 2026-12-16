@@ -1,35 +1,60 @@
 # Choco Bits
 
-Choco Bits is a self-hosted microblogging application for personal websites.
+Choco Bits は、自分のWebサイトで運用できるマイクロブログアプリケーションです。
 
-This repository provides official release downloads for Choco Bits. It is separate from the development repository and does not contain the application source code.
+このリポジトリでは、Choco Bits の配布パッケージとリリース情報を公開します。アプリケーションの開発ソースコードは含みません。
 
-## Downloads
+## ダウンロード
 
-Download the package for the task you need from the [Releases](https://github.com/chocolabo/choco-bits-releases/releases) page.
+配布ファイルは [Releases（リリース一覧）](https://github.com/chocolabo/choco-bits-releases/releases) からダウンロードしてください。
 
-| Package | Purpose |
+| ファイル | 用途 |
 | --- | --- |
-| Choco Bits | First-time installation on a supported PHP hosting environment. |
-| Update package | Updating an existing Choco Bits installation. |
-| Emergency recovery | Emergency access recovery for an existing installation. |
+| `choco-bits-v<バージョン>.zip` | 新規インストール用パッケージ |
+| `choco-bits-update-v<バージョン>.zip` | 既存サイトのアップデート用パッケージ |
+| `emergency-recovery-v<バージョン>.zip` | 緊急時のアクセス復旧用パッケージ |
 
-Each release may include a SHA-256 checksum file. Verify the downloaded ZIP against its accompanying `.sha256` file before using it.
+各ZIPファイルには、対応するSHA-256チェックサムファイル（ファイル名の末尾が `.zip.sha256`）を添付します。ダウンロード後、使用する前にチェックサムを検証してください。
 
-## Installation and updates
+## 配布ファイルの構成と命名規則
 
-Read the `README.txt` included with the downloaded package and follow its instructions.
+配布ファイルは、バージョンごとのGitHub Releaseにまとめて掲載します。ZIPファイルをこのGitリポジトリへ直接コミットすることはありません。
 
-For updates, make a complete backup of your site before replacing application files. Preserve your site's `.env`, `storage/`, and `uploads/` data. Do not upload the update package's local instructions file (`README.txt`) to your web server.
+1つのリリースには、次の6ファイルを掲載します。
 
-## License
+- `choco-bits-v<バージョン>.zip`
+- `choco-bits-v<バージョン>.zip.sha256`
+- `choco-bits-update-v<バージョン>.zip`
+- `choco-bits-update-v<バージョン>.zip.sha256`
+- `emergency-recovery-v<バージョン>.zip`
+- `emergency-recovery-v<バージョン>.zip.sha256`
 
-Choco Bits is provided under the license included in each release package. Please read `LICENSE.txt` before using or redistributing the software.
+バージョン番号は3種類のパッケージで統一します。GitHub Releaseのタグにも同じバージョンを使用し、先頭に `v` を付けます。
 
-## Development
+例：バージョン `0.1.0` の場合、タグは `v0.1.0`、ZIPファイル名は次のとおりです。
 
-The application is developed separately:
+- `choco-bits-v0.1.0.zip`
+- `choco-bits-update-v0.1.0.zip`
+- `emergency-recovery-v0.1.0.zip`
 
-- [Choco Bits PHP – Development repository](https://github.com/chocolabo/choco-bits-php)
+正式リリースでは `-dev` などの開発用識別子を付けません。公開テスト版を配布する場合は、リリース候補などのバージョンを使用し、GitHub Releaseをプレリリースとして登録します。
 
-This releases repository is used only to distribute release packages, checksums, and release information.
+## インストールとアップデート
+
+各パッケージに同梱されている `README.txt` を読み、記載された手順に従ってください。
+
+アップデートを行う前に、必ずサイト全体をバックアップしてください。既存サイトの `.env`、`storage/`、`uploads/` は保持する必要があります。
+
+アップデート用ZIPに含まれる `README.txt` は、手元のPCで手順を確認するための案内です。Webサーバーにはアップロードしないでください。
+
+## ライセンス
+
+Choco Bitsの利用・再配布条件は、各配布パッケージに同梱されている `LICENSE.txt` を確認してください。
+
+## 開発
+
+アプリケーションの開発は、次の別リポジトリで行っています。
+
+- [Choco Bits PHP（開発用リポジトリ）](https://github.com/chocolabo/choco-bits-php)
+
+このリポジトリは、配布パッケージ、チェックサム、リリース情報の公開専用です。
