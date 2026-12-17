@@ -2,6 +2,9 @@
 
 Choco Bits は、一般的な PHP レンタルサーバーでの利用で運用できるマイクロブログアプリケーションです。
 
+<img width="1200" height="630" alt="choco-bits" src="https://github.com/user-attachments/assets/a1854f93-0051-44fa-803b-1af7952f51b5" />
+
+
 ## 動作要件
 - PHP 8.3 以降
 - PHP の JSON 拡張
